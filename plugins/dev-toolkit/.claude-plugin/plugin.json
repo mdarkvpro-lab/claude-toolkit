@@ -1,7 +1,7 @@
 {
   "name": "dev-toolkit",
-  "version": "1.0.0",
-  "description": "My way of working: a read-only reviewer agent, a /ship-check pre-merge checklist, a hook that locks tests/, and a homework tracker MCP server.",
+  "version": "1.1.0",
+  "description": "My way of working: a read-only reviewer agent, a /ship-check pre-merge checklist, a caveman talk-style skill, a hook that locks tests/, and a homework tracker MCP server.",
   "author": { "name": "mdarkvpro-lab" },
   "repository": "https://github.com/mdarkvpro-lab/claude-toolkit",
   "license": "MIT"

@@ -10,7 +10,7 @@
     {
       "name": "dev-toolkit",
       "source": "./plugins/dev-toolkit",
-      "description": "Reviewer agent, /ship-check skill, lock-tests hook and a homework MCP server."
+      "description": "Reviewer agent, /ship-check and caveman skills, lock-tests hook and a homework MCP server."
     }
   ]
 }

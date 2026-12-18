@@ -20,6 +20,7 @@ The MCP server needs [`uv`](https://docs.astral.sh/uv/), and the hook needs Node
 | Part | File | What it does |
 |---|---|---|
 | Skill | `skills/ship-check/SKILL.md` | `/ship-check`: runs lint and tests, lists the changed files, flags risky ones, then says READY or NOT READY. `disable-model-invocation: true`, so it only runs when you type it. |
+| Skill | `skills/caveman/` | Short, plain "caveman" replies. Say "caveman mode" to turn it on and "stop caveman" to turn it off. Copied unchanged from [akramsystems/caveman@a9cc1f7](https://github.com/akramsystems/caveman/tree/a9cc1f7b82598852e8c6b8e599dde6ac2491b26e) (MIT, © 2026 Ali Akram; licence in the folder). |
 | Agent | `agents/reviewer.md` | `dev-toolkit:reviewer`: a read-only code reviewer (Read, Grep and Glob only) that gives file, line, input and confidence for each finding. |
 | Hook | `hooks/hooks.json` → `hooks/lock-tests.mjs` | PreToolUse: refuses edits and shell writes to `tests/` or `test/`. Tests are the contract. |
 | MCP server | `.mcp.json` → `servers/homework/` | The homework tracker from Project 06: `add_homework`, `list_due` and `mark_done` over SQLite, stored in `~/.local/share/homework-mcp/homework.db`. |
@@ -33,3 +34,8 @@ server with `uv` (the MCP server). Neither makes network calls, and there are no
 ## Proof
 
 [`proof/install-and-ship-check.txt`](proof/install-and-ship-check.txt): a brand-new repo, the two install commands from GitHub, then `/ship-check`.
+
+## Changelog
+
+- **1.1.0**: added the `caveman` skill.
+- **1.0.0**: reviewer agent, `/ship-check`, lock-tests hook, homework MCP server.
