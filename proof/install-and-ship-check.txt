@@ -1,0 +1,31 @@
+$ claude plugin marketplace add mdarkvpro-lab/claude-toolkit
+✔ Successfully added marketplace: mdark-tools (declared in user settings)
+$ claude plugin install dev-toolkit@mdark-tools --scope project
+Installing plugin "dev-toolkit@mdark-tools"...✔ Successfully installed plugin: dev-toolkit@mdark-tools (scope: project)
+
+$ claude -p "/ship-check"
+**1. Lint and tests**
+
+There is no lint script in `package.json`. Tests (`npm test`):
+```
+✔ slug (1.018131ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+```
+All tests pass, but none cover `clamp`.
+
+**2. Changed files** (only `main` exists, so this is against HEAD; both files are untracked and `git diff --stat` is empty)
+
+| File | Why |
+|---|---|
+| `src/clamp.js` | New helper, `clamp(x, lo, hi)`, which keeps `x` between `lo` and `hi`. It has no test. |
+| `.claude/settings.json` | Local Claude Code settings that turn on the `dev-toolkit@mdark-tools` plugin. This is editor setup, not app code. |
+
+**3. Sensitive areas**
+
+Nothing touches auth, secrets, `.env` files, data deletion or CI config. `.claude/settings.json` only turns on a plugin and holds no credentials. Still, decide on purpose whether it belongs in the repo.
+
+**4. Verdict**
+
+**NOT READY**: `src/clamp.js` has no test and isn't committed yet, and there's no lint step.

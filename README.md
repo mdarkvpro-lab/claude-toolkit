@@ -29,3 +29,7 @@ The MCP server needs [`uv`](https://docs.astral.sh/uv/), and the hook needs Node
 A plugin runs with your rights. This one runs `node` on every edit and shell command (the hook) and starts a Python
 server with `uv` (the MCP server). Neither makes network calls, and there are no secrets in the repo. Read
 `hooks/lock-tests.mjs` and `servers/homework/homework/` before you install it.
+
+## Proof
+
+[`proof/install-and-ship-check.txt`](proof/install-and-ship-check.txt): a brand-new repo, the two install commands from GitHub, then `/ship-check`.
