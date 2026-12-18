@@ -1,0 +1,25 @@
+$ claude plugin details dev-toolkit@mdark-tools   (before)
+dev-toolkit 1.0.0
+$ claude plugin marketplace update mdark-tools
+✔ Successfully updated marketplace: mdark-tools
+$ claude plugin update dev-toolkit@mdark-tools --scope project
+✔ Plugin "dev-toolkit" updated from 1.0.0 to 1.1.0 for scope project (/data/projects/plugin-test-2). Restart to apply changes.
+$ claude plugin details dev-toolkit@mdark-tools   (after)
+dev-toolkit 1.1.0
+  Skills (2)  caveman, ship-check
+
+$ claude -p "caveman mode. why does my clamp.js need a test?"
+
+Short answer: maybe no need. `clamp.js` is one line:
+
+```js
+export const clamp = (x, lo, hi) => Math.min(Math.max(x, lo), hi);
+```
+
+Normal input work fine. Test help with odd input, where answer may surprise:
+
+- **`lo > hi`:** `clamp(5, 10, 0)` give `0`. No error. Is that what you want?
+- **`NaN`:** `clamp(NaN, 0, 1)` give `NaN`. Bad value pass right through.
+- **Later change:** if someone change the code, test catch a break.
+
+If those answers fine with you, small test still good. It cost three lines and lock the behavior in. If no one else use it, skip the test. Me can write test if you want.

@@ -33,7 +33,8 @@ server with `uv` (the MCP server). Neither makes network calls, and there are no
 
 ## Proof
 
-[`proof/install-and-ship-check.txt`](proof/install-and-ship-check.txt): a brand-new repo, the two install commands from GitHub, then `/ship-check`.
+- [`proof/install-and-ship-check.txt`](proof/install-and-ship-check.txt): a brand-new repo, the two install commands from GitHub, then `/ship-check`.
+- [`proof/update-to-1.1.0.txt`](proof/update-to-1.1.0.txt): stretch goal. Version bumped to 1.1.0 with a new skill, updated in the same repo, and the new skill used.
 
 ## Changelog
 
