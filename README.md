@@ -1,6 +1,6 @@
 # claude-toolkit
 
-A Claude Code plugin marketplace with one plugin, **dev-toolkit**. Course Project 07.
+A Claude Code plugin marketplace with two plugins: **dev-toolkit** (mine) and **caveman** (third-party, pinned). Course Project 07.
 
 ## Install (two commands, inside Claude Code)
 
@@ -20,10 +20,15 @@ The MCP server needs [`uv`](https://docs.astral.sh/uv/), and the hook needs Node
 | Part | File | What it does |
 |---|---|---|
 | Skill | `skills/ship-check/SKILL.md` | `/ship-check`: runs lint and tests, lists the changed files, flags risky ones, then says READY or NOT READY. `disable-model-invocation: true`, so it only runs when you type it. |
-| Skill | `skills/caveman/` | Short, plain "caveman" replies. Say "caveman mode" to turn it on and "stop caveman" to turn it off. Copied unchanged from [akramsystems/caveman@a9cc1f7](https://github.com/akramsystems/caveman/tree/a9cc1f7b82598852e8c6b8e599dde6ac2491b26e) (MIT, © 2026 Ali Akram; licence in the folder). |
 | Agent | `agents/reviewer.md` | `dev-toolkit:reviewer`: a read-only code reviewer (Read, Grep and Glob only) that gives file, line, input and confidence for each finding. |
 | Hook | `hooks/hooks.json` → `hooks/lock-tests.mjs` | PreToolUse: refuses edits and shell writes to `tests/` or `test/`. Tests are the contract. |
 | MCP server | `.mcp.json` → `servers/homework/` | The homework tracker from Project 06: `add_homework`, `list_due` and `mark_done` over SQLite, stored in `~/.local/share/homework-mcp/homework.db`. |
+
+## caveman (third-party)
+
+`/plugin install caveman@mdark-tools` installs [akramsystems/caveman](https://github.com/akramsystems/caveman) (MIT) at commit
+`a9cc1f7`, the one I read: a single SKILL.md with no scripts or hooks. The pin means a later change upstream is not installed
+until someone reviews it and moves the `sha` in `marketplace.json`.
 
 ## Trust
 
@@ -38,5 +43,6 @@ server with `uv` (the MCP server). Neither makes network calls, and there are no
 
 ## Changelog
 
+- **1.2.0**: removed the copied `caveman` skill. It is now its own plugin in this marketplace, pinned to a commit.
 - **1.1.0**: added the `caveman` skill.
 - **1.0.0**: reviewer agent, `/ship-check`, lock-tests hook, homework MCP server.

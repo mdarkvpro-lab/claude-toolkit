@@ -10,7 +10,16 @@
     {
       "name": "dev-toolkit",
       "source": "./plugins/dev-toolkit",
-      "description": "Reviewer agent, /ship-check and caveman skills, lock-tests hook and a homework MCP server."
+      "description": "Reviewer agent, /ship-check skill, lock-tests hook and a homework MCP server."
+    },
+    {
+      "name": "caveman",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/akramsystems/caveman.git",
+        "sha": "a9cc1f7b82598852e8c6b8e599dde6ac2491b26e"
+      },
+      "description": "Third-party (akramsystems/caveman, MIT), pinned to the reviewed commit a9cc1f7. Talk like caveman: short words, no fluff."
     }
   ]
 }
