@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "homework": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--directory", "${CLAUDE_PLUGIN_ROOT}/servers/homework", "homework-mcp"],
+      "env": { "HOMEWORK_DB": "${HOME}/.local/share/homework-mcp/homework.db" }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "description": "lock-tests: tests are the contract, so Claude may not edit tests/ or test/.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/lock-tests.mjs\"" }]
+      }
+    ]
+  }
+}

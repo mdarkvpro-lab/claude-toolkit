@@ -1,0 +1,16 @@
+{
+  "name": "mdark-tools",
+  "owner": {
+    "name": "mdarkvpro-lab"
+  },
+  "metadata": {
+    "description": "mdarkvpro-lab's Claude Code plugins."
+  },
+  "plugins": [
+    {
+      "name": "dev-toolkit",
+      "source": "./plugins/dev-toolkit",
+      "description": "Reviewer agent, /ship-check skill, lock-tests hook and a homework MCP server."
+    }
+  ]
+}
